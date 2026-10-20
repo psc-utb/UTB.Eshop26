@@ -82,6 +82,9 @@ namespace UTB.Eshop26.Areas.Security.Controllers
         [Authorize]
         public async Task<IActionResult> Logout()
         {
+            if (HttpContext.Session != null && HttpContext.Session.IsAvailable)
+                HttpContext.Session.Clear();
+
             await _accountService.Logout();
             return RedirectToAction(nameof(Login));
         }

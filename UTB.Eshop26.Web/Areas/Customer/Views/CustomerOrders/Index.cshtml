@@ -36,7 +36,8 @@
                     <h4>Order Items</h4>
                     <table style="width:41.667%" class="table table-responsive table-bordered">
                         <tr>
-                            <th class="col-sm-3">@nameof(Product.Name)</th>
+                            <th class="col-sm-2">@nameof(Product.Name)</th>
+                            <th class="col-sm-2">@nameof(Product.Price) per Unit</th>
                             <th class="col-sm-1">@nameof(OrderItem.Amount)</th>
                             <th class="col-sm-1">@nameof(OrderItem.Price)</th>
                         </tr>
@@ -45,7 +46,8 @@
                             foreach (var orderItems in item.OrderItems)
                             {
                                 <tr>
-                                    <td class="col-sm-3">@orderItems.Product?.Name</td>
+                                    <td class="col-sm-2">@orderItems.Product?.Name</td>
+                                    <td class="col-sm-2">@orderItems.Product?.Price.ToString("C2")</td>
                                     <td class="col-sm-1">@orderItems.Amount</td>
                                     <td class="col-sm-1">@orderItems.Price.ToString("C2")</td>
                                 </tr>

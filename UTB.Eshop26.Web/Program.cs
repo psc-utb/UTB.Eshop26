@@ -10,8 +10,14 @@ using UTB.Eshop.Infrastructure.Identity;
 using UTB.Eshop.Infrastructure.Managers;
 using UTB.Eshop.Infrastructure.Repository;
 using UTB.Eshop26.Web.Validations.Adapters.Providers;
+using System.Globalization;
 
 var builder = WebApplication.CreateBuilder(args);
+
+//culture settings for server side if needed (it uses czech currency and uses decimal comma)
+var cultInfo = new CultureInfo("cs-cz");
+CultureInfo.DefaultThreadCurrentCulture = cultInfo;
+CultureInfo.DefaultThreadCurrentUICulture = cultInfo;
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
@@ -88,6 +94,7 @@ builder.Services.AddScoped<IAccountService, AccountService<int>>();
 builder.Services.AddScoped<IOrderAppService, OrderAppService>();
 builder.Services.AddScoped<IOrderItemAppService, OrderItemAppService>();
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IOrderCartService, OrderCartService>();
 
 var app = builder.Build();
 
