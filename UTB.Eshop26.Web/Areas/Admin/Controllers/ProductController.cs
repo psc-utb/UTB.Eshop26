@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using UTB.Eshop.Application.Abstraction;
 using UTB.Eshop.Domain.Entities;
 using UTB.Eshop.Domain.Enums;
+using UTB.Eshop.Application.ViewModels;
 
 namespace UTB.Eshop26.Areas.Admin.Controllers
 {
@@ -32,7 +33,7 @@ namespace UTB.Eshop26.Areas.Admin.Controllers
 
         [ValidateAntiForgeryToken]
         [HttpPost]
-        public IActionResult Create(Product product)
+        public IActionResult Create(ProductViewModel product)
         {
             if (ModelState.IsValid)
             {

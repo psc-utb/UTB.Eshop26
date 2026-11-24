@@ -1,16 +1,20 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc.DataAnnotations;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using UTB.Eshop.Application.Abstraction;
 using UTB.Eshop.Application.Implementation;
 using UTB.Eshop.Domain.Entities.Interfaces.Managers;
 using UTB.Eshop.Domain.Entities.Interfaces.Repository;
+using UTB.Eshop.Domain.Entities.Interfaces.Storage;
 using UTB.Eshop.Infrastructure.Database;
 using UTB.Eshop.Infrastructure.Identity;
 using UTB.Eshop.Infrastructure.Managers;
 using UTB.Eshop.Infrastructure.Repository;
 using UTB.Eshop26.Web.Validations.Adapters.Providers;
 using System.Globalization;
+using UTB.Eshop.Infrastructure.Storage;
+using UTB.Eshop26.Web.File.Binders.Providers;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -21,6 +25,12 @@ CultureInfo.DefaultThreadCurrentUICulture = cultInfo;
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+//Add MVC configuration
+builder.Services.Configure<MvcOptions>(options =>
+{
+    //Insert at 0 index is used because we want to insert our binder provider for IFile at the beginning of the list so that it is used before any other binder providers.
+    options.ModelBinderProviders.Insert(0, new FileModelBinderProvider());
+});
 
 string connectionString = builder.Configuration.GetConnectionString("MySQL");
 ServerVersion serverVersion = MySqlServerVersion.AutoDetect(connectionString);
@@ -85,6 +95,9 @@ builder.Services.AddScoped<IUserRepository, UserRepository>();
 
 //Account manager registration
 builder.Services.AddScoped<IAccountManager<int>, AccountIdentityManager>();
+
+//File storage manager registration
+builder.Services.AddScoped<IFileStorage, FileStorage>(serviceProvider => new FileStorage(serviceProvider.GetService<IWebHostEnvironment>()?.WebRootPath ?? String.Empty));
 
 //registration of application services
 builder.Services.AddScoped<IProductAppService, ProductAppService>();
