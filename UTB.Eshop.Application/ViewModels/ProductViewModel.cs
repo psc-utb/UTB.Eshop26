@@ -6,6 +6,7 @@ namespace UTB.Eshop.Application.ViewModels
 {
     public class ProductViewModel : Product
     {
+        [FileContent("image")]
         public IFile? Image { get; set; }
     }
 }

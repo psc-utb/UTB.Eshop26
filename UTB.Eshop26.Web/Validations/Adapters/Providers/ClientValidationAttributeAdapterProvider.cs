@@ -20,6 +20,10 @@ namespace UTB.Eshop26.Web.Validations.Adapters.Providers
             {
                 return new FirstLetterUppercaseAttributeAdapter(firstLetterUppercaseAttribute, stringLocalizer);
             }
+            else if (attribute is FileContentAttribute fileContentAttribute)
+            {
+                return new FileContentAttributeAdapter(fileContentAttribute, stringLocalizer);
+            }
 
             return _baseProvider.GetAttributeAdapter(attribute, stringLocalizer);
         }
