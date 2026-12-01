@@ -1,6 +1,9 @@
 <Solution>
+  <Project Path="UTB.Eshop.Application.Tests/UTB.Eshop.Application.Tests.csproj" Id="32cc073c-69ee-4941-b666-67b9aedd85ac" />
   <Project Path="UTB.Eshop.Application/UTB.Eshop.Application.csproj" />
   <Project Path="UTB.Eshop.Domain/UTB.Eshop.Domain.csproj" />
+  <Project Path="UTB.Eshop.Infrastructure.Tests/UTB.Eshop.Infrastructure.Tests.csproj" Id="347e6ca1-6bc4-4300-b854-75283f6e00fa" />
   <Project Path="UTB.Eshop.Infrastructure/UTB.Eshop.Infrastructure.csproj" />
+  <Project Path="UTB.Eshop26.Web.Tests/UTB.Eshop26.Web.Tests.csproj" Id="811a2e0c-915b-47f5-ae74-51faf80f36c6" />
   <Project Path="UTB.Eshop26.Web/UTB.Eshop26.Web.csproj" />
 </Solution>
